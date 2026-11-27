@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NT MEDIA – Tạo biên nhận</title>
+<style>
+:root{--bg:#f1f4f9;--card:#fff;--ink:#0f1b3d;--mut:#5b6785;--pri:#1746c4;--pri2:#0b2a7a;--ok:#0a7a3b;--okbg:#e4f6ea;--line:#dfe6f3;--soft:#eef3fc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111622;--card:#1a2133;--ink:#e8edf8;--mut:#9aa6c4;--line:#2a3350;--soft:#222b44}}
+:root[data-theme="dark"]{--bg:#111622;--card:#1a2133;--ink:#e8edf8;--mut:#9aa6c4;--line:#2a3350;--soft:#222b44}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;width:340px;max-width:100%;align-self:flex-start}
+.panel h2{margin:0 0 12px;font-size:17px}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.row{display:flex;gap:8px}.row>div{flex:1}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{flex:1;padding:10px 12px;border:0;border-radius:8px;background:var(--pri);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.wrap{max-width:100%;overflow-x:auto}
+
+/* ===== BILL ===== */
+#bill{width:420px;background:#fff;color:#0f1b3d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;border-radius:14px;overflow:hidden}
+.hd{background:linear-gradient(135deg,#0b2a7a,#1746c4);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:800;letter-spacing:.5px}.logo b{color:#8fc1ff}
+.hd small{display:block;font-size:10px;letter-spacing:1.2px;color:#bcd4ff;margin-top:3px}
+.hd i{font-family:Georgia,serif;font-size:15px;opacity:.9;text-align:right}
+.bd{padding:14px}
+.ok{display:flex;align-items:center;gap:12px;background:#f0f8f4;border-radius:12px;padding:12px}
+.ck{width:46px;height:46px;border-radius:50%;background:#0a7a3b;color:#fff;font-size:28px;line-height:46px;text-align:center;flex:none}
+.ok h3{margin:0;color:#0a7a3b;font-size:20px}.ok p{margin:2px 0 0;font-size:11px;color:#5b6785}
+.amt{background:#eef3fc;border-radius:12px;text-align:center;padding:14px 10px;margin:12px 0}
+.amt small{color:#1746c4;font-size:12px;font-weight:600}
+.amt .n{font-size:34px;font-weight:800;color:#1746c4;margin:4px 0}
+.amt .w{font-size:11px;color:#5b6785}
+table{width:100%;border-collapse:collapse;border:1px solid #dfe6f3;border-radius:10px;font-size:12.5px}
+td{padding:8px 10px;border-bottom:1px solid #e8eef8;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{color:#5b6785;width:42%}td:last-child{font-weight:700;text-align:left;word-break:break-word}
+.st{display:inline-block;background:#e4f6ea;color:#0a7a3b;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:700}
+.thx{background:#eef3fc;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12px}
+.thx b{color:#1746c4;font-size:13px}
+.ft{background:#0b2a7a;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.ft b{font-size:15px}
+.note{font-size:9.5px;color:#7a86a3;text-align:center;padding:8px 14px 10px}
+
+/* đen trắng */
+#bill.bw{filter:grayscale(1) contrast(1.15)}
+@media print{
+ body{background:#fff;padding:0;display:block}
+ .panel{display:none}
+ #bill{border-radius:0;margin:0 auto}
+ @page{margin:8mm}
+}
+</style>
+</head>
+<body>
+
+<div class="panel">
+  <h2>BIÊN LAI THU CHI NT MEDIA</h2>
+  <label>Loại bill</label>
+  <select id="type"><option value="in">Biên nhận thanh toán (khách trả NT MEDIA)</option><option value="out">Phiếu chi (NT MEDIA chuyển tiền)</option></select>
+  <label id="nameLbl">Tên khách hàng</label>
+  <input id="name" value="Nguyễn Văn A">
+  <div id="svcBox"><label>Dịch vụ</label>
+  <select id="svc">
+    <option>Thiết kế logo / nhận diện</option>
+    <option>Chạy quảng cáo</option>
+    <option>Quay dựng video</option>
+    <option>Unlock giới hạn độ tuổi</option>
+    <option>Dịch vụ khác</option>
+  </select>
+  <div id="otherBox" style="display:none">
+    <label>Tên dịch vụ khác</label>
+    <input id="svcOther" placeholder="Nhập tên dịch vụ">
+  </div>
+  </div>
+  <label>Nội dung (ghi chú)</label>
+  <input id="memo" value="Thanh toán dịch vụ">
+  <div class="row">
+    <div><label>Số tiền dịch vụ (đ)</label><input id="amt" inputmode="numeric" value="500000"></div>
+    <div id="feeBox"><label>Phí (đ)</label><input id="fee" inputmode="numeric" value="0"></div>
+  </div>
+  <div id="payBox"><label>Hình thức thanh toán</label>
+  <select id="pay"><option>Chuyển khoản</option><option>Tiền mặt</option></select></div>
+  <label>Màu bill</label>
+  <select id="theme"><option value="c">Màu xanh</option><option value="bw">Đen trắng (in)</option></select>
+  <div class="btns">
+    <button id="gen">Tạo mã & giờ mới</button>
+    <button class="alt" id="print">In bill</button>
+    <button class="alt" id="png">Tải PNG</button>
+  </div>
+</div>
+
+<div class="wrap">
+<div id="bill">
+  <div class="hd">
+    <div><div class="logo">NT<b>MEDIA</b></div><small>DỊCH VỤ TRUYỀN THÔNG</small></div>
+    <i>Uy tín<br>Chất lượng</i>
+  </div>
+  <div class="bd">
+    <div class="ok"><div class="ck">✓</div><div><h3 id="oTitle">BIÊN NHẬN THANH TOÁN</h3><p id="oSub">Đã ghi nhận thanh toán dịch vụ tại NT MEDIA</p></div></div>
+    <div class="amt"><small id="oAmtLbl">TỔNG THANH TOÁN</small><div class="n" id="oAmt">0đ</div><div class="w">Bằng chữ: <span id="oWords"></span></div></div>
+    <table>
+      <tr><td id="oCodeLbl">Mã biên nhận</td><td id="oCode"></td></tr>
+      <tr><td id="oNameLbl">Khách hàng</td><td id="oName"></td></tr>
+      <tr id="rSvc"><td>Dịch vụ</td><td id="oSvc"></td></tr>
+      <tr><td>Nội dung</td><td id="oMemo"></td></tr>
+      <tr><td>Thời gian</td><td id="oTime"></td></tr>
+      <tr id="rPay"><td>Hình thức</td><td id="oPay"></td></tr>
+      <tr id="rBase"><td>Giá dịch vụ</td><td id="oBase"></td></tr>
+      <tr id="rFee"><td>Phí</td><td id="oFee"></td></tr>
+      <tr><td>Trạng thái</td><td><span class="st" id="oSt">ĐÃ THANH TOÁN</span></td></tr>
+    </table>
+    <div class="thx"><b>NT MEDIA cảm ơn quý khách!</b><br>Hân hạnh được đồng hành cùng thương hiệu của bạn.</div>
+  </div>
+  <div class="ft"><b>NT MEDIA</b><span>Xin Cảm Ơn Quý Khách Hàng Đã Tin Tưởng Và Giao Dịch</span></div>
+  <div class="note" id="oNote">Đây là biên nhận do NT MEDIA phát hành cho dịch vụ của NT MEDIA, không phải chứng từ của ngân hàng.</div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+let code='',timeStr='';
+
+function fmt(n){return n.toLocaleString('vi-VN')+'đ'}
+function num(v){return parseInt(String(v).replace(/\D/g,''))||0}
+
+function words(n){
+  if(n===0)return 'Không đồng';
+  const d=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+  function three(x,full){
+    let t=Math.floor(x/100),c=Math.floor(x%100/10),u=x%10,s='';
+    if(full||t>0)s+=d[t]+' trăm ';
+    if(c>1){s+=d[c]+' mươi ';if(u===1)s+='mốt ';else if(u===5)s+='lăm ';else if(u>0)s+=d[u]+' '}
+    else if(c===1){s+='mười ';if(u===5)s+='lăm ';else if(u>0)s+=d[u]+' '}
+    else if(u>0){if(full||t>0)s+='lẻ ';s+=d[u]+' '}
+    return s;
+  }
+  const units=['',' nghìn',' triệu',' tỷ'];
+  let parts=[],x=n;
+  while(x>0){parts.push(x%1000);x=Math.floor(x/1000)}
+  let out='';
+  for(let i=parts.length-1;i>=0;i--){
+    if(parts[i]===0)continue;
+    out+=three(parts[i],i<parts.length-1).trim()+units[i]+' ';
+  }
+  out=out.trim()+' đồng';
+  return out.charAt(0).toUpperCase()+out.slice(1);
+}
+
+function newCode(){
+  const now=new Date();
+  const day=String(now.getFullYear()).slice(2)+pad(now.getMonth()+1)+pad(now.getDate());
+  let seq=1;
+  try{
+    const k='ntm-seq-'+day;
+    seq=(parseInt(localStorage.getItem(k))||0)+1;
+    localStorage.setItem(k,seq);
+  }catch(e){seq=Math.floor(Math.random()*9000)+1}
+  code=($('type').value==='out'?'PC':'NT')+day+String(seq).padStart(4,'0');
+  timeStr=pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds())+' '+pad(now.getDate())+'/'+pad(now.getMonth()+1)+'/'+now.getFullYear();
+  render();
+}
+
+function render(){
+  const out=$('type').value==='out';
+  const a=num($('amt').value),f=out?0:num($('fee').value),total=a+f;
+  $('nameLbl').textContent=out?'Tên người nhận':'Tên khách hàng';
+  ['svcBox','payBox','feeBox'].forEach(i=>$(i).style.display=out?'none':'');
+  ['rSvc','rPay','rBase','rFee'].forEach(i=>$(i).style.display=out?'none':'');
+  $('oTitle').textContent=out?'PHIẾU CHI':'BIÊN NHẬN THANH TOÁN';
+  $('oSub').textContent=out?'NT MEDIA đã chi tiền cho người nhận':'Đã ghi nhận thanh toán dịch vụ tại NT MEDIA';
+  $('oAmtLbl').textContent=out?'SỐ TIỀN CHI':'TỔNG THANH TOÁN';
+  $('oCodeLbl').textContent=out?'Mã phiếu':'Mã biên nhận';
+  $('oNameLbl').textContent=out?'Người nhận':'Khách hàng';
+  $('oSt').textContent=out?'NT MEDIA ĐÃ CHI':'ĐÃ THANH TOÁN';
+  $('oNote').textContent=out?'Đây là phiếu chi nội bộ do NT MEDIA phát hành, không phải chứng từ chuyển khoản của ngân hàng.':'Đây là biên nhận do NT MEDIA phát hành cho dịch vụ của NT MEDIA, không phải chứng từ của ngân hàng.';
+  $('oAmt').textContent=fmt(total);
+  $('oWords').textContent=words(total);
+  $('oCode').textContent=code;
+  $('oName').textContent=$('name').value||'—';
+  const isOther=$('svc').value==='Dịch vụ khác';
+  $('otherBox').style.display=isOther?'block':'none';
+  $('oSvc').textContent=isOther?($('svcOther').value.trim()||'Dịch vụ khác'):$('svc').value;
+  $('oMemo').textContent=$('memo').value||'—';
+  $('oTime').textContent=timeStr;
+  $('oPay').textContent=$('pay').value;
+  $('oBase').textContent=fmt(a);
+  $('oFee').textContent=fmt(f);
+  $('bill').classList.toggle('bw',$('theme').value==='bw');
+}
+
+['type','name','svc','svcOther','memo','amt','fee','pay','theme'].forEach(id=>$(id).addEventListener('input',render));
+$('gen').onclick=newCode;
+$('print').onclick=()=>window.print();
+$('png').onclick=()=>{
+  if(typeof html2canvas==='undefined'){alert('Chưa tải được thư viện xuất ảnh. Dùng nút In bill rồi lưu PDF.');return}
+  html2canvas($('bill'),{scale:3,backgroundColor:'#ffffff'}).then(c=>{
+    const a=document.createElement('a');a.download=code+'.png';a.href=c.toDataURL('image/png');a.click();
+  });
+};
+newCode();
+</script>
+</body>
+</html>
